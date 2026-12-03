@@ -7,33 +7,37 @@
         <compositeConfiguration>
           <compositeBuild compositeDefinitionSource="SCRIPT">
             <builds>
-              <build path="$PROJECT_DIR$/buildSrc" name="buildSrc">
+              <build path="$PROJECT_DIR$/services" name="services">
                 <projects>
-                  <project path="$PROJECT_DIR$/buildSrc" />
+                  <project path="$PROJECT_DIR$/services" />
+                  <project path="$PROJECT_DIR$/services/app" />
                 </projects>
               </build>
-              <build path="$PROJECT_DIR$/closet-service" name="closet-service">
+              <build path="$PROJECT_DIR$/services/subscription" name="services.subscription">
                 <projects>
-                  <project path="$PROJECT_DIR$/closet-service" />
-                  <project path="$PROJECT_DIR$/closet-service/app" />
+                  <project path="$PROJECT_DIR$/services/subscription" />
+                  <project path="$PROJECT_DIR$/services/subscription/application" />
+                  <project path="$PROJECT_DIR$/services/subscription/domain" />
+                  <project path="$PROJECT_DIR$/services/subscription/infrastructure" />
+                  <project path="$PROJECT_DIR$/services/subscription/presentation" />
                 </projects>
               </build>
-              <build path="$PROJECT_DIR$/closet-service/users" name="users">
+              <build path="$PROJECT_DIR$/services/users" name="services.users">
                 <projects>
-                  <project path="$PROJECT_DIR$/closet-service/users" />
-                  <project path="$PROJECT_DIR$/closet-service/users/application" />
-                  <project path="$PROJECT_DIR$/closet-service/users/domain" />
-                  <project path="$PROJECT_DIR$/closet-service/users/infrastructure" />
-                  <project path="$PROJECT_DIR$/closet-service/users/presentation" />
+                  <project path="$PROJECT_DIR$/services/users" />
+                  <project path="$PROJECT_DIR$/services/users/application" />
+                  <project path="$PROJECT_DIR$/services/users/domain" />
+                  <project path="$PROJECT_DIR$/services/users/infrastructure" />
+                  <project path="$PROJECT_DIR$/services/users/presentation" />
                 </projects>
               </build>
-              <build path="$PROJECT_DIR$/closet-service/wardrobe" name="wardrobe">
+              <build path="$PROJECT_DIR$/services/wardrobe" name="services.wardrobe">
                 <projects>
-                  <project path="$PROJECT_DIR$/closet-service/wardrobe" />
-                  <project path="$PROJECT_DIR$/closet-service/wardrobe/application" />
-                  <project path="$PROJECT_DIR$/closet-service/wardrobe/domain" />
-                  <project path="$PROJECT_DIR$/closet-service/wardrobe/infrastructure" />
-                  <project path="$PROJECT_DIR$/closet-service/wardrobe/presentation" />
+                  <project path="$PROJECT_DIR$/services/wardrobe" />
+                  <project path="$PROJECT_DIR$/services/wardrobe/application" />
+                  <project path="$PROJECT_DIR$/services/wardrobe/domain" />
+                  <project path="$PROJECT_DIR$/services/wardrobe/infrastructure" />
+                  <project path="$PROJECT_DIR$/services/wardrobe/presentation" />
                 </projects>
               </build>
             </builds>
@@ -44,19 +48,23 @@
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$" />
-            <option value="$PROJECT_DIR$/buildSrc" />
-            <option value="$PROJECT_DIR$/closet-service" />
-            <option value="$PROJECT_DIR$/closet-service/app" />
-            <option value="$PROJECT_DIR$/closet-service/users" />
-            <option value="$PROJECT_DIR$/closet-service/users/application" />
-            <option value="$PROJECT_DIR$/closet-service/users/domain" />
-            <option value="$PROJECT_DIR$/closet-service/users/infrastructure" />
-            <option value="$PROJECT_DIR$/closet-service/users/presentation" />
-            <option value="$PROJECT_DIR$/closet-service/wardrobe" />
-            <option value="$PROJECT_DIR$/closet-service/wardrobe/application" />
-            <option value="$PROJECT_DIR$/closet-service/wardrobe/domain" />
-            <option value="$PROJECT_DIR$/closet-service/wardrobe/infrastructure" />
-            <option value="$PROJECT_DIR$/closet-service/wardrobe/presentation" />
+            <option value="$PROJECT_DIR$/services" />
+            <option value="$PROJECT_DIR$/services/app" />
+            <option value="$PROJECT_DIR$/services/subscription" />
+            <option value="$PROJECT_DIR$/services/subscription/application" />
+            <option value="$PROJECT_DIR$/services/subscription/domain" />
+            <option value="$PROJECT_DIR$/services/subscription/infrastructure" />
+            <option value="$PROJECT_DIR$/services/subscription/presentation" />
+            <option value="$PROJECT_DIR$/services/users" />
+            <option value="$PROJECT_DIR$/services/users/application" />
+            <option value="$PROJECT_DIR$/services/users/domain" />
+            <option value="$PROJECT_DIR$/services/users/infrastructure" />
+            <option value="$PROJECT_DIR$/services/users/presentation" />
+            <option value="$PROJECT_DIR$/services/wardrobe" />
+            <option value="$PROJECT_DIR$/services/wardrobe/application" />
+            <option value="$PROJECT_DIR$/services/wardrobe/domain" />
+            <option value="$PROJECT_DIR$/services/wardrobe/infrastructure" />
+            <option value="$PROJECT_DIR$/services/wardrobe/presentation" />
           </set>
         </option>
       </GradleProjectSettings>
