@@ -8,9 +8,9 @@ import users.presentation.routes.AccountDeleter
 class Dependencies(
     val users: users.application.contracts.UserService,
     val accountDeleter: AccountDeleter,
-    val boards: wardrobe.application.contracts.BoardService,
-    val items: wardrobe.application.contracts.ItemService,
-    val mapper: wardrobe.application.contracts.mapping.WardrobeMapper,
+    val boards: BoardService,
+    val items: ItemService,
+    val mapper: WardrobeMapper,
     private val closeables: List<AutoCloseable>,
 ) : AutoCloseable {
     override fun close() = closeables.reversed().forEach { runCatching { it.close() } }
