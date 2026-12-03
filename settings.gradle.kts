@@ -6,4 +6,4 @@ pluginManagement {
 }
 
 rootProject.name = "closet"
-includeBuild("closet-service")
+includeBuild("services")
