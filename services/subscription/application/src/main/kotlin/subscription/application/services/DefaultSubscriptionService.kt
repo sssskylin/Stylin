@@ -63,6 +63,8 @@ class DefaultSubscriptionService(
         }
     }
 
+    override fun purgeUser(userId: UUID) = tx.inTransaction { subscriptions.deleteByUserId(userId) }
+
     override fun planOf(userId: UUID): Plan = tx.inTransaction {
         effectivePlan(subscriptions.findByUserId(userId), clock.instant())
     }

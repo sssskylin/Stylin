@@ -11,4 +11,5 @@ interface BoardRepository {
     fun findAll(userId: UUID): List<Board>
     fun rename(id: UUID, userId: UUID, name: String)
     fun delete(id: UUID, userId: UUID): Boolean
+    fun deleteAllByUser(userId: UUID)
 }

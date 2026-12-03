@@ -108,6 +108,23 @@ class PostgresItemRepository(
             st.executeQuery().use { rs -> buildList { while (rs.next()) add(rs.getString(1)) } }
         }
 
+    override fun findByIds(userId: UUID, ids: Collection<UUID>): List<Item> {
+        if (ids.isEmpty()) return emptyList()
+        val connection = tx.connection()
+        val array = connection.createArrayOf("uuid", ids.toTypedArray())
+        return connection.prepareStatement("SELECT $COLUMNS FROM items WHERE user_id = ? AND id = ANY(?)").use { st ->
+            st.setObject(1, userId)
+            st.setArray(2, array)
+            st.executeQuery().use { rs -> buildList { while (rs.next()) add(rs.toItem()) } }
+        }
+    }
+
+    override fun countByUser(userId: UUID): Int =
+        tx.connection().prepareStatement("SELECT count(*) FROM items WHERE user_id = ?").use { st ->
+            st.setObject(1, userId)
+            st.executeQuery().use { rs -> if (rs.next()) rs.getInt(1) else 0 }
+        }
+
     private fun ResultSet.toItem() = Item(
         id = getObject("id", UUID::class.java),
         boardId = getObject("board_id", UUID::class.java),

@@ -8,19 +8,29 @@ kotlinxDatetime = "0.7.1"
 kotlinxSerializationJSON = "1.9.0"
 kotlinxCoroutines = "1.10.2"
 ktor = "3.6.2"
+grpc = "1.71.0"
+grpcKotlin = "1.4.1"
+protobuf = "3.25.5"
+protobufGradle = "0.9.5"
+kafka = "3.9.0"
 postgresql = "42.7.13"
 logback = "1.5.18"
 hikari = "6.2.1"
 liquibase = "4.30.0"
-exposed = "1.0.0"
 bcrypt = "0.10.2"
+javaJwt = "4.5.0"
 awsSdk = "2.28.11"
 kotlinLogging = "7.0.3"
 junit = "5.10.2"
 mockk = "1.14.11"
 assertj = "3.25.3"
+ktlintGradle = "12.3.0"
+ktlint = "1.8.0"
+exposed = "0.53.0"
 
 [libraries]
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinxCoroutines" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerializationJSON" }
 
 ktor-server-core = { module = "io.ktor:ktor-server-core", version.ref = "ktor" }
@@ -34,6 +44,18 @@ ktor-server-callLogging = { module = "io.ktor:ktor-server-call-logging", version
 ktor-server-callId = { module = "io.ktor:ktor-server-call-id", version.ref = "ktor" }
 ktor-server-configYaml = { module = "io.ktor:ktor-server-config-yaml", version.ref = "ktor" }
 
+grpc-netty-shaded = { module = "io.grpc:grpc-netty-shaded", version.ref = "grpc" }
+grpc-protobuf = { module = "io.grpc:grpc-protobuf", version.ref = "grpc" }
+grpc-stub = { module = "io.grpc:grpc-stub", version.ref = "grpc" }
+grpc-services = { module = "io.grpc:grpc-services", version.ref = "grpc" }
+grpc-inprocess = { module = "io.grpc:grpc-inprocess", version.ref = "grpc" }
+grpc-kotlin-stub = { module = "io.grpc:grpc-kotlin-stub", version.ref = "grpcKotlin" }
+protobuf-java = { module = "com.google.protobuf:protobuf-java", version.ref = "protobuf" }
+protobuf-java-util = { module = "com.google.protobuf:protobuf-java-util", version.ref = "protobuf" }
+tomcat-annotations = { module = "org.apache.tomcat:annotations-api", version = "6.0.53" }
+
+kafka-clients = { module = "org.apache.kafka:kafka-clients", version.ref = "kafka" }
+
 postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
 logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
 hikari = { module = "com.zaxxer:HikariCP", version.ref = "hikari" }
@@ -42,15 +64,17 @@ exposed-core = { module = "org.jetbrains.exposed:exposed-core", version.ref = "e
 exposed-jdbc = { module = "org.jetbrains.exposed:exposed-jdbc", version.ref = "exposed" }
 exposed-javaTime = { module = "org.jetbrains.exposed:exposed-java-time", version.ref = "exposed" }
 bcrypt = { module = "at.favre.lib:bcrypt", version.ref = "bcrypt" }
+java-jwt = { module = "com.auth0:java-jwt", version.ref = "javaJwt" }
 aws-s3 = { module = "software.amazon.awssdk:s3", version.ref = "awsSdk" }
 kotlinLogging = { module = "io.github.oshai:kotlin-logging-jvm", version.ref = "kotlinLogging" }
-#kotlinxSerializationCore = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinxSerializationJSON" }
-kotlin-testJunit5 = { module = "org.jetbrains.kotlin:kotlin-test-junit5", version.ref = "kotlin" }
+kotlinxSerializationCore = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinxSerializationJSON" }
+
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
 mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
 assertj = { module = "org.assertj:assertj-core", version.ref = "assertj" }
+kotlin-testJunit5 = { module = "org.jetbrains.kotlin:kotlin-test-junit5", version.ref = "kotlin" }
 
 users-application = { module = "com.closet.users:application" }
 users-infrastructure = { module = "com.closet.users:infrastructure" }
@@ -59,7 +83,18 @@ wardrobe-application = { module = "com.closet.wardrobe:application" }
 wardrobe-infrastructure = { module = "com.closet.wardrobe:infrastructure" }
 wardrobe-presentation = { module = "com.closet.wardrobe:presentation" }
 
+subscription-application = { module = "com.closet.subscription:application" }
+subscription-infrastructure = { module = "com.closet.subscription:infrastructure" }
+subscription-presentation = { module = "com.closet.subscription:presentation" }
+collage-application = { module = "com.closet.collage:application" }
+collage-infrastructure = { module = "com.closet.collage:infrastructure" }
+collage-presentation = { module = "com.closet.collage:presentation" }
+
 [plugins]
 kotlinPluginSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 ktor = { id = "io.ktor.plugin", version.ref = "ktor" }
+protobuf = { id = "com.google.protobuf", version.ref = "protobufGradle" }
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+kotlin-serialization-plugin = { module = "org.jetbrains.kotlin:kotlin-serialization", version.ref = "kotlin" }
+ktlint-gradle-plugin = { module = "org.jlleitschuh.gradle:ktlint-gradle", version.ref = "ktlintGradle" }

@@ -72,6 +72,13 @@ class PostgresBoardRepository(
             st.executeUpdate() > 0
         }
 
+    override fun deleteAllByUser(userId: UUID) {
+        tx.connection().prepareStatement("DELETE FROM boards WHERE user_id = ?").use { st ->
+            st.setObject(1, userId)
+            st.executeUpdate()
+        }
+    }
+
     private fun ResultSet.toBoard() = Board(
         id = getObject("id", UUID::class.java),
         userId = getObject("user_id", UUID::class.java),

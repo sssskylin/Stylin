@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+package stylin.collage.v1;
+
+import "google/protobuf/empty.proto";
+
+option java_multiple_files = true;
+option java_package = "stylin.proto.collage";
+
+service CollageService {
+  rpc CreateCollage(CreateCollageRequest) returns (CollageReply);
+  rpc GetCollage(GetCollageRequest) returns (CollageReply);
+  rpc ListCollages(ListCollagesRequest) returns (ListCollagesReply);
+  rpc DeleteCollage(DeleteCollageRequest) returns (google.protobuf.Empty);
+}
+
+enum CollageStatus {
+  COLLAGE_STATUS_UNSPECIFIED = 0;
+  COLLAGE_STATUS_RENDERING = 1;
+  COLLAGE_STATUS_READY = 2;
+  COLLAGE_STATUS_FAILED = 3;
+}
+
+message Layer {
+  string item_id = 1;
+  double x = 2;
+  double y = 3;
+  double scale = 4;
+  double rotation = 5; // degrees
+  int32 z_index = 6;
+}
+
+message CreateCollageRequest {
+  string user_id = 1;
+  string title = 2;
+  int32 canvas_width = 3;
+  int32 canvas_height = 4;
+  repeated Layer layers = 5;
+}
+
+message GetCollageRequest {
+  string user_id = 1;
+  string collage_id = 2;
+}
+
+message ListCollagesRequest {
+  string user_id = 1;
+}
+
+message DeleteCollageRequest {
+  string user_id = 1;
+  string collage_id = 2;
+}
+
+message CollageReply {
+  string id = 1;
+  string user_id = 2;
+  string title = 3;
+  int32 canvas_width = 4;
+  int32 canvas_height = 5;
+  CollageStatus status = 6;
+  optional string image_url = 7;
+  optional string failure_reason = 8;
+  repeated Layer layers = 9;
+  string created_at = 10;
+}
+
+message ListCollagesReply {
+  repeated CollageReply collages = 1;
+}

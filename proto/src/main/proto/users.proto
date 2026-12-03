@@ -1,0 +1,94 @@
+syntax = "proto3";
+
+package stylin.users.v1;
+
+import "google/protobuf/empty.proto";
+
+option java_multiple_files = true;
+option java_package = "stylin.proto.users";
+
+service UsersService {
+  rpc Register(RegisterRequest) returns (AuthReply);
+  rpc Login(LoginRequest) returns (AuthReply);
+  rpc GetUser(UserRef) returns (UserReply);
+  rpc GetLogs(GetLogsRequest) returns (LogsReply);
+  rpc UpdateEmail(UpdateEmailRequest) returns (UserReply);
+  rpc UpdateUsername(UpdateUsernameRequest) returns (UserReply);
+  rpc UpdateName(UpdateNameRequest) returns (UserReply);
+  rpc UpdateBio(UpdateBioRequest) returns (UserReply);
+  // Publishes UserDeleted through the transactional outbox; other services clean up asynchronously.
+  rpc DeleteAccount(DeleteAccountRequest) returns (google.protobuf.Empty);
+}
+
+message RegisterRequest {
+  string email = 1;
+  string username = 2;
+  string name = 3;
+  optional string bio = 4;
+  string password = 5;
+}
+
+message LoginRequest {
+  string email = 1;
+  string password = 2;
+}
+
+message UserRef {
+  string user_id = 1;
+}
+
+message GetLogsRequest {
+  string user_id = 1;
+  int32 limit = 2;
+}
+
+message UpdateEmailRequest {
+  string user_id = 1;
+  string new_email = 2;
+  string current_password = 3;
+}
+
+message UpdateUsernameRequest {
+  string user_id = 1;
+  string new_username = 2;
+}
+
+message UpdateNameRequest {
+  string user_id = 1;
+  string new_name = 2;
+}
+
+message UpdateBioRequest {
+  string user_id = 1;
+  optional string new_bio = 2;
+}
+
+message DeleteAccountRequest {
+  string user_id = 1;
+  string current_password = 2;
+}
+
+message UserReply {
+  string id = 1;
+  string email = 2;
+  string username = 3;
+  string name = 4;
+  optional string bio = 5;
+  string created_at = 6;
+}
+
+message AuthReply {
+  UserReply user = 1;
+  string access_token = 2;
+  string expires_at = 3;
+}
+
+message LogEntry {
+  string id = 1;
+  string type = 2;
+  string created_at = 3;
+}
+
+message LogsReply {
+  repeated LogEntry logs = 1;
+}

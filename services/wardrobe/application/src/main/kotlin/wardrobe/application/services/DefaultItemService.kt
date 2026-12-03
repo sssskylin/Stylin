@@ -4,11 +4,13 @@ import wardrobe.domain.ImageRef
 import wardrobe.domain.Item
 import wardrobe.infrastructure.abstractions.BoardRepository
 import wardrobe.infrastructure.abstractions.ImageStorage
+import wardrobe.infrastructure.abstractions.ItemQuota
 import wardrobe.infrastructure.abstractions.ItemRepository
 import wardrobe.infrastructure.abstractions.TransactionRunner
 import wardrobe.domain.exceptions.BoardNotFoundException
 import wardrobe.domain.exceptions.InvalidWardrobeDataException
 import wardrobe.domain.exceptions.ItemNotFoundException
+import wardrobe.domain.exceptions.PlanLimitExceededException
 import wardrobe.application.contracts.ItemService
 import wardrobe.application.contracts.WardrobeValidator
 import wardrobe.application.contracts.dto.ItemDto
@@ -27,6 +29,7 @@ class DefaultItemService(
     private val validator: WardrobeValidator,
     private val specifier: ImageSpecifier,
     private val mapper: WardrobeMapper,
+    private val quota: ItemQuota = ItemQuota { Int.MAX_VALUE },
     private val ids: () -> UUID = UUID::randomUUID,
 ) : ItemService {
 
@@ -39,6 +42,8 @@ class DefaultItemService(
     override fun create(req: CreateItemRequest): ItemDto {
         val title = validator.itemTitle(req.title) ?: throw InvalidWardrobeDataException("Title is required")
         val image = specifier.inspect(req.photo.bytes)
+        // Remote call stays outside the DB transaction.
+        val maxItems = quota.maxItems(req.userId)
 
         tx.inTransaction { boards.findById(req.boardId, req.userId) ?: throw BoardNotFoundException() }
 
@@ -49,6 +54,9 @@ class DefaultItemService(
         try {
             val created = tx.inTransaction {
                 boards.findByIdForUpdate(req.boardId, req.userId) ?: throw BoardNotFoundException()
+                if (maxItems != Int.MAX_VALUE && items.countByUser(req.userId) >= maxItems) {
+                    throw PlanLimitExceededException("items", maxItems)
+                }
                 if (items.countByBoard(req.boardId) >= MAX_ITEMS_PER_BOARD) {
                     throw InvalidWardrobeDataException("Board can contain at most ${MAX_ITEMS_PER_BOARD} items")
                 }
@@ -117,6 +125,9 @@ class DefaultItemService(
         }
         deleteImageSafely(removed.image.key)
     }
+
+    override fun findByIds(userId: UUID, itemIds: Collection<UUID>): List<ItemDto> =
+        tx.inTransaction { items.findByIds(userId, itemIds).map { mapper.toDto(it) } }
 
     override fun imageKeys(userId: UUID): List<String> =
         tx.inTransaction { items.imageKeysByUser(userId) }

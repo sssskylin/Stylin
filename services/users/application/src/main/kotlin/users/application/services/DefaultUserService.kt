@@ -18,6 +18,7 @@ import users.domain.User
 import users.domain.UserLogType
 import users.infrastructure.abstractions.PasswordHasher
 import users.infrastructure.abstractions.TokenIssuer
+import users.infrastructure.abstractions.UserEvents
 import users.infrastructure.abstractions.TransactionRunner
 import users.infrastructure.abstractions.UserLogRepository
 import users.infrastructure.abstractions.UserRepository
@@ -39,6 +40,7 @@ class DefaultUserService(
     private val clock: Clock,
     private val validator: UserValidator,
     private val mapper: UserMapper,
+    private val events: UserEvents,
     private val ids: () -> UUID = UUID::randomUUID,
 ) : UserService {
 
@@ -134,6 +136,7 @@ class DefaultUserService(
             requirePassword(user, req.currentPassword)
             log(user.id, UserLogType.ACCOUNT_DELETED)
             users.deleteById(user.id)
+            events.userDeleted(user.id)
         }
     }
 

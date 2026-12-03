@@ -7,4 +7,5 @@ import java.util.UUID
 interface SubscriptionService {
     fun getSubscription(userId: UUID): SubscriptionDto
     fun applyProviderEvent(req: ProviderEventRequest)
+    fun purgeUser(userId: UUID)
 }

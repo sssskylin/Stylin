@@ -23,4 +23,6 @@ rootProject.name = "services"
 includeBuild("subscription")
 includeBuild("wardrobe")
 includeBuild("users")
-include("app")
+include("gateway")
+include("e2e")
+includeBuild("collage")

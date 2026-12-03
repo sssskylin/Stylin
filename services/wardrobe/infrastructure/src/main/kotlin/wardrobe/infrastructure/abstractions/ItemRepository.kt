@@ -13,4 +13,6 @@ interface ItemRepository {
     fun countByBoard(boardId: UUID): Int
     fun imageKeysByBoard(boardId: UUID, userId: UUID): List<String>
     fun imageKeysByUser(userId: UUID): List<String>
+    fun findByIds(userId: UUID, ids: Collection<UUID>): List<Item>
+    fun countByUser(userId: UUID): Int
 }

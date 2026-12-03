@@ -1,6 +1,6 @@
 CREATE TABLE boards (
                         id         UUID PRIMARY KEY,
-                        user_id    UUID         NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+                        user_id    UUID         NOT NULL,
                         title      VARCHAR(100) NOT NULL,
                         item_count INTEGER      NOT NULL DEFAULT 0,
                         UNIQUE (id, user_id)

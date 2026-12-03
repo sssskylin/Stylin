@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package stylin.subscription.v1;
+
+option java_multiple_files = true;
+option java_package = "stylin.proto.subscription";
+
+service SubscriptionService {
+  rpc GetSubscription(GetSubscriptionRequest) returns (SubscriptionReply);
+  rpc GetLimits(GetLimitsRequest) returns (LimitsReply);
+  rpc ApplyProviderEvent(ProviderEventRequest) returns (ProviderEventReply);
+}
+
+message GetSubscriptionRequest {
+  string user_id = 1;
+}
+
+message SubscriptionReply {
+  string plan = 1;
+  optional string status = 2;
+  bool entitled = 3;
+  optional string current_period_end = 4;
+  LimitsReply limits = 5;
+}
+
+message GetLimitsRequest {
+  string user_id = 1;
+}
+
+// A missing field means "unlimited".
+message LimitsReply {
+  optional int32 max_items = 1;
+  optional int32 max_outfits = 2;
+}
+
+message ProviderEventRequest {
+  string user_id = 1;
+  string plan = 2;
+  string status = 3;
+  string provider = 4;
+  optional string provider_subscription_id = 5;
+  optional string current_period_end = 6;
+}
+
+message ProviderEventReply {}

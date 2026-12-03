@@ -1,0 +1,114 @@
+syntax = "proto3";
+
+package stylin.wardrobe.v1;
+
+import "google/protobuf/empty.proto";
+
+option java_multiple_files = true;
+option java_package = "stylin.proto.wardrobe";
+
+service WardrobeService {
+  rpc ListBoards(UserRef) returns (BoardList);
+  rpc CreateBoard(CreateBoardRequest) returns (Board);
+  rpc GetBoard(BoardKey) returns (BoardWithItems);
+  rpc RenameBoard(RenameBoardRequest) returns (Board);
+  rpc DeleteBoard(BoardKey) returns (google.protobuf.Empty);
+
+  rpc CreateItem(CreateItemRequest) returns (Item);
+  rpc UpdateItem(UpdateItemRequest) returns (Item);
+  rpc ReplaceItemPhoto(ReplaceItemPhotoRequest) returns (Item);
+  rpc DeleteItem(ItemKey) returns (google.protobuf.Empty);
+
+  // Internal: used by the collage service. Items that do not exist or belong to someone else are absent from the reply.
+  rpc GetItems(GetItemsRequest) returns (GetItemsReply);
+}
+
+message UserRef {
+  string user_id = 1;
+}
+
+message BoardKey {
+  string user_id = 1;
+  string board_id = 2;
+}
+
+message ItemKey {
+  string user_id = 1;
+  string board_id = 2;
+  string item_id = 3;
+}
+
+message CreateBoardRequest {
+  string user_id = 1;
+  string title = 2;
+}
+
+message RenameBoardRequest {
+  string user_id = 1;
+  string board_id = 2;
+  string title = 3;
+}
+
+message CreateItemRequest {
+  string user_id = 1;
+  string board_id = 2;
+  string title = 3;
+  optional string description = 4;
+  bytes photo = 5; // base64 in the public JSON API
+}
+
+message UpdateItemRequest {
+  string user_id = 1;
+  string board_id = 2;
+  string item_id = 3;
+  string title = 4;
+  optional string description = 5;
+}
+
+message ReplaceItemPhotoRequest {
+  string user_id = 1;
+  string board_id = 2;
+  string item_id = 3;
+  bytes photo = 4;
+}
+
+message Board {
+  string id = 1;
+  string user_id = 2;
+  string title = 3;
+  int32 item_count = 4;
+}
+
+message Item {
+  string id = 1;
+  string board_id = 2;
+  string user_id = 3;
+  string title = 4;
+  optional string description = 5;
+  string image_url = 6;
+}
+
+message BoardList {
+  repeated Board boards = 1;
+}
+
+message BoardWithItems {
+  Board board = 1;
+  repeated Item items = 2;
+}
+
+message GetItemsRequest {
+  string user_id = 1;
+  repeated string item_ids = 2;
+}
+
+message ItemRef {
+  string id = 1;
+  string board_id = 2;
+  string title = 3;
+  string image_key = 4;
+}
+
+message GetItemsReply {
+  repeated ItemRef items = 1;
+}

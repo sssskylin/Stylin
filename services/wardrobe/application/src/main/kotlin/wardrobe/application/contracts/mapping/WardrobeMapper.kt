@@ -23,7 +23,8 @@ class WardrobeMapper(private val storage: ImageStorage) {
             userId = item.userId.toString(),
             title = item.title,
             description = item.description,
-            imageUrl = storage.urlFor(item.image.key)
+            imageUrl = storage.urlFor(item.image.key),
+            imageKey = item.image.key,
         )
 
     fun toDto(board: Board, items: List<Item>): BoardWithItemsDto =

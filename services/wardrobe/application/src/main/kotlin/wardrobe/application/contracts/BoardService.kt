@@ -13,4 +13,5 @@ interface BoardService {
     fun list(userId: UUID): BoardListDto
     fun rename(req: RenameBoardRequest): BoardDto
     fun delete(userId: UUID, boardId: UUID)
+    fun purgeUser(userId: UUID)
 }

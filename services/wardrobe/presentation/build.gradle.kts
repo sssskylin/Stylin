@@ -7,6 +7,7 @@ kotlin {
 }
 
 dependencies {
+//    api(project(":proto"))
     implementation(project(":application"))
 
     implementation(libs.ktor.server.core)

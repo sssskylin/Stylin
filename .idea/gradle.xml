@@ -34,6 +34,7 @@
               <build path="$PROJECT_DIR$/services/wardrobe" name="services.wardrobe">
                 <projects>
                   <project path="$PROJECT_DIR$/services/wardrobe" />
+                  <project path="$PROJECT_DIR$/services/wardrobe/app" />
                   <project path="$PROJECT_DIR$/services/wardrobe/application" />
                   <project path="$PROJECT_DIR$/services/wardrobe/domain" />
                   <project path="$PROJECT_DIR$/services/wardrobe/infrastructure" />
@@ -61,6 +62,7 @@
             <option value="$PROJECT_DIR$/services/users/infrastructure" />
             <option value="$PROJECT_DIR$/services/users/presentation" />
             <option value="$PROJECT_DIR$/services/wardrobe" />
+            <option value="$PROJECT_DIR$/services/wardrobe/app" />
             <option value="$PROJECT_DIR$/services/wardrobe/application" />
             <option value="$PROJECT_DIR$/services/wardrobe/domain" />
             <option value="$PROJECT_DIR$/services/wardrobe/infrastructure" />

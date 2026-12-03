@@ -13,13 +13,13 @@ import users.application.contracts.requests.RegisterRequest
 import java.util.UUID
 
 interface UserService {
-    fun register(req: RegisterRequest): AuthDto;
-    fun login(req: LoginRequest): AuthDto;
-    fun getUserInfo(userId: UUID): UserDto;
-    fun logs(userId: UUID, limit: Int): UserLogsListDto;
-    fun updateEmail(req: ChangeEmailRequest): UserDto;
-    fun updateUsername(req: ChangeUsernameRequest): UserDto;
-    fun updateName(req: ChangeNameRequest): UserDto;
-    fun updateBio(req: ChangeBioRequest): UserDto;
-    fun deleteAccount(req: DeleteAccountRequest);
+    fun register(req: RegisterRequest): AuthDto
+    fun login(req: LoginRequest): AuthDto
+    fun getUserInfo(userId: UUID): UserDto
+    fun logs(userId: UUID, limit: Int): UserLogsListDto
+    fun updateEmail(req: ChangeEmailRequest): UserDto
+    fun updateUsername(req: ChangeUsernameRequest): UserDto
+    fun updateName(req: ChangeNameRequest): UserDto
+    fun updateBio(req: ChangeBioRequest): UserDto
+    fun deleteAccount(req: DeleteAccountRequest)
 }

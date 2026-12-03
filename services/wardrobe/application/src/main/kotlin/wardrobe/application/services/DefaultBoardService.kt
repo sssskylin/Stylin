@@ -74,4 +74,14 @@ class DefaultBoardService(
         runCatching { storage.deleteAll(keys) }
             .onFailure { log.warn("Board {} deleted, but {} images were not removed from storage", boardId, keys.size, it) }
     }
+
+    override fun purgeUser(userId: UUID) {
+        val keys = tx.inTransaction {
+            val keys = items.imageKeysByUser(userId)
+            boards.deleteAllByUser(userId)
+            keys
+        }
+        runCatching { storage.deleteAll(keys) }
+            .onFailure { log.warn("User {} purged, but {} images were not removed from storage", userId, keys.size, it) }
+    }
 }
